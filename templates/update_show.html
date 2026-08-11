@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Show</title>
+</head>
+
+<body>
+
+<h1>Update Show</h1>
+
+<form method="POST">
+
+    <label>Movie</label>
+
+    <select name="movie_id">
+
+        {% for movie in movies %}
+
+            <option
+                value="{{ movie[0] }}"
+                {% if movie[0] == show[1] %}
+                    selected
+                {% endif %}
+            >
+                {{ movie[1] }}
+            </option>
+
+        {% endfor %}
+
+    </select>
+
+    <br><br>
+
+
+    <label>Screen</label>
+
+    <select name="screen_id">
+
+        {% for screen in screens %}
+
+            <option
+                value="{{ screen[0] }}"
+                {% if screen[0] == show[2] %}
+                    selected
+                {% endif %}
+            >
+                {{ screen[2] }} - {{ screen[1] }}
+            </option>
+
+        {% endfor %}
+
+    </select>
+
+    <br><br>
+
+
+    <label>Date</label>
+
+    <input
+        type="date"
+        name="show_date"
+        value="{{ show[3] }}"
+    >
+
+    <br><br>
+
+
+    <label>Time</label>
+
+    <input
+        type="time"
+        name="show_time"
+        value="{{ show[4] }}"
+    >
+
+    <br><br>
+
+
+    <label>Price</label>
+
+    <input
+        type="number"
+        name="price"
+        value="{{ show[5] }}"
+    >
+
+    <br><br>
+
+
+    <button type="submit">
+        Update Show
+    </button>
+
+</form>
+
+</body>
+</html>

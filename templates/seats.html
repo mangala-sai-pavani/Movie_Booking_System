@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Seats</title>
+</head>
+
+<body>
+
+<h1>{{ screen[2] }} - Seats</h1>
+
+<a href="{{ url_for('add_seat', screen_id=screen[0]) }}">
+    Add Seat
+</a>
+
+<br><br>
+
+{% for seat in seats %}
+
+    <div>
+
+        <h3>
+            Seat {{ seat[2] }}
+        </h3>
+
+        <p>
+            Type: {{ seat[3] }}
+        </p>
+
+        <p>
+            Price: ₹{{ seat[4] }}
+        </p>
+
+        <p>
+            Status: Available
+        </p>
+
+        <a href="{{ url_for('delete_seat',
+                            id=seat[0],
+                            screen_id=screen[0]) }}">
+            Delete
+        </a>
+
+    </div>
+
+    <hr>
+
+{% endfor %}
+
+<a href="{{ url_for('theatres') }}">
+    Back to Theatres
+</a>
+
+</body>
+</html>

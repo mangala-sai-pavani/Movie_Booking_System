@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Theatre</title>
+</head>
+
+<body>
+
+<h1>Update Theatre</h1>
+
+<form method="POST">
+
+    <label>Theatre Name</label>
+
+    <input
+        type="text"
+        name="name"
+        value="{{ theatre[1] }}"
+        required
+    >
+
+    <br><br>
+
+    <label>Location</label>
+
+    <input
+        type="text"
+        name="location"
+        value="{{ theatre[2] }}"
+        required
+    >
+
+    <br><br>
+
+    <label>Details</label>
+
+    <textarea name="details">{{ theatre[3] }}</textarea>
+
+    <br><br>
+
+    <button type="submit">
+        Update Theatre
+    </button>
+
+</form>
+
+<br>
+
+<a href="{{ url_for('theatres') }}">
+    Back
+</a>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Screens</title>
+</head>
+
+<body>
+
+<h1>{{ theatre[1] }} - Screens</h1>
+
+<a href="{{ url_for('add_screen', theatre_id=theatre[0]) }}">
+    Add Screen
+</a>
+
+<br><br>
+
+{% for screen in screens %}
+
+    <h3>{{ screen[2] }}</h3>
+
+    <a href="{{ url_for('view_seats', screen_id=screen[0]) }}">
+        View Seats
+    </a>
+
+    |
+
+    <a href="{{ url_for('update_screen', id=screen[0]) }}">
+        Update
+    </a>
+
+    |
+
+    <a href="{{ url_for('delete_screen',
+                        id=screen[0],
+                        theatre_id=theatre[0]) }}">
+        Delete
+    </a>
+
+    <hr>
+
+{% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Theatres</title>
+</head>
+
+<body>
+
+<h1>Movie Theatres</h1>
+
+<a href="{{ url_for('add_theatre') }}">
+    Add Theatre
+</a>
+
+<br><br>
+
+{% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+{% endwith %}
+
+
+{% for theatre in theatres %}
+
+    <div>
+
+        <h2>{{ theatre[1] }}</h2>
+
+        <p>
+            Location: {{ theatre[2] }}
+        </p>
+
+        <p>
+            Details: {{ theatre[3] }}
+        </p>
+
+        <a href="{{ url_for('theatre_details', id=theatre[0]) }}">
+            View Details
+        </a>
+
+        |
+
+        <a href="{{ url_for('update_theatre', id=theatre[0]) }}">
+            Update
+        </a>
+
+        |
+
+        <a href="{{ url_for('delete_theatre', id=theatre[0]) }}">
+            Delete
+        </a>
+
+    </div>
+
+    <hr>
+
+{% endfor %}
+
+</body>
+</html>

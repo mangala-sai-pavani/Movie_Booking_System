@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shows</title>
+</head>
+
+<body>
+
+<h1>Movie Shows</h1>
+
+<a href="{{ url_for('add_show') }}">
+    Add Show
+</a>
+
+<br><br>
+
+{% for show in shows %}
+
+    <div>
+
+        <h2>
+            {{ show[1] }}
+        </h2>
+
+        <p>
+            Theatre: {{ show[2] }}
+        </p>
+
+        <p>
+            Screen: {{ show[3] }}
+        </p>
+
+        <p>
+            Date: {{ show[4] }}
+        </p>
+
+        <p>
+            Time: {{ show[5] }}
+        </p>
+
+        <p>
+            Price: ₹{{ show[6] }}
+        </p>
+
+        <a href="{{ url_for('update_show', id=show[0]) }}">
+            Update
+        </a>
+
+        |
+
+        <a href="{{ url_for('delete_show', id=show[0]) }}">
+            Delete
+        </a>
+
+    </div>
+
+    <hr>
+
+{% endfor %}
+
+</body>
+</html>
